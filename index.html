@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wedding Invitation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#0f0f0f;
+    color:white;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:'';
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200');
+    background-size:cover;
+    background-position:center;
+    z-index:-2;
+}
+
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.4);
+    z-index:-1;
+}
+
+.container{
+    width:90%;
+    max-width:500px;
+    margin:auto;
+    padding:40px 0;
+}
+
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.small-text{
+    letter-spacing:4px;
+    font-size:12px;
+    color:#d4af37;
+    margin-bottom:20px;
+}
+
+h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:58px;
+    font-weight:600;
+    line-height:1.1;
+}
+
+.and{
+    font-size:40px;
+    color:#d4af37;
+    margin:10px 0;
+}
+
+.date{
+    margin-top:20px;
+    letter-spacing:3px;
+    font-size:14px;
+}
+
+.btn{
+    margin-top:40px;
+    padding:14px 32px;
+    border:1px solid #d4af37;
+    background:transparent;
+    color:#d4af37;
+    border-radius:40px;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:14px;
+}
+
+.btn:hover{
+    background:#d4af37;
+    color:black;
+}
+
+.section{
+    padding:80px 20px;
+    text-align:center;
+    backdrop-filter:blur(8px);
+}
+
+.section-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:42px;
+    color:#d4af37;
+    margin-bottom:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(212,175,55,0.2);
+    padding:30px;
+    border-radius:24px;
+    margin-top:30px;
+}
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.time-box{
+    width:80px;
+    height:80px;
+    border-radius:16px;
+    background:rgba(255,255,255,0.08);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.time-box h2{
+    color:#d4af37;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:30px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:18px;
+    height:180px;
+    object-fit:cover;
+}
+
+.footer{
+    text-align:center;
+    padding:50px 20px;
+    color:#999;
+    font-size:14px;
+}
+
+.music-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    border:none;
+    background:#d4af37;
+    color:black;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.fade{
+    animation:fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<section class="hero fade">
+
+<div class="container">
+
+<div class="small-text">
+THE WEDDING OF
+</div>
+
+<h1>
+Ardiansyah
+</h1>
+
+<div class="and">
+&
+</div>
+
+<h1>
+Happy
+</h1>
+
+<div class="date">
+19 • DECEMBER • 2030
+</div>
+
+<button class="btn" onclick="scrollToContent()">
+Buka Undangan
+</button>
+
+</div>
+
+</section>
+
+<section class="section fade">
+
+<div class="container">
+
+<h2 class="section-title">
+Save The Date
+</h2>
+
+<div class="card">
+
+<p>
+Dengan penuh kebahagiaan kami mengundang Anda untuk hadir di hari pernikahan kami.
+</p>
+
+<div class="countdown">
+
+<div class="time-box">
+<h2 id="days">0</h2>
+<small>Hari</small>
+</div>
+
+<div class="time-box">
+<h2 id="hours">0</h2>
+<small>Jam</small>
+</div>
+
+<div class="time-box">
+<h2 id="minutes">0</h2>
+<small>Menit</small>
+</div>
+
+<div class="time-box">
+<h2 id="seconds">0</h2>
+<small>Detik</small>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section fade">
+
+<div class="container">
+
+<h2 class="section-title">
+Lokasi Acara
+</h2>
+
+<div class="card">
+
+<h3 style="margin-bottom:15px; color:#d4af37;">
+Gedung Pernikahan Bahagia
+</h3>
+
+<p style="line-height:1.8;">
+Jl. Plamongan Sari<br>
+Semarang, Jawa Tengah
+</p>
+
+<br>
+
+<iframe
+src="https://www.google.com/maps?q=Semarang&output=embed"
+width="100%"
+height="250"
+style="border:0; border-radius:20px;"
+allowfullscreen=""
+loading="lazy">
+</iframe>
+
+<a href="https://maps.google.com/?q=Semarang"
+target="_blank">
+
+<button class="btn">
+Buka Google Maps
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section fade">
+
+<div class="container">
+
+<h2 class="section-title">
+Wedding Gallery
+</h2>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=800">
+
+<img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=800">
+
+<img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=800">
+
+<img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=800">
+
+</div>
+
+</div>
+
+</section>
+
+<section class="footer">
+Made with Love • Wedding Invitation
+</section>
+
+<button class="music-btn" onclick="toggleMusic()">
+♫
+</button>
+
+<audio id="music" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+function scrollToContent(){
+    window.scrollTo({
+        top:window.innerHeight,
+        behavior:'smooth'
+    });
+}
+
+const targetDate = new Date("Dec 12, 2026 08:00:00").getTime();
+
+setInterval(function(){
+
+    const now = new Date().getTime();
+
+    const distance = targetDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+
+},1000);
+
+const music = document.getElementById("music");
+
+function toggleMusic(){
+
+    if(music.paused){
+        music.play();
+    }else{
+        music.pause();
+    }
+
+}
+
+</script>
+
+</body>
+</html>
